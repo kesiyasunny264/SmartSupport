@@ -1,0 +1,6 @@
+{
+  "name": "SmartSupport",
+  "description": "E-commerce customer support workspace featuring AI chat support, operational KPIs, searchable FAQs, order assistance, help center, and settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

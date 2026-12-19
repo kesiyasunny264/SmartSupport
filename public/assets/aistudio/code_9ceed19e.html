@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSupport — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="flex h-8 w-8 items-center justify-center rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">support_agent</span>
+          </div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">SmartSupport</span>
+        </div>
+      </div>
+      <a href="../chat-support/ChatSupport.html" class="inline-flex items-center gap-1.5 rounded-md bg-light-primary px-3 py-1.5 text-light-on-primary">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Chat</span>
+      </a>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-scrim/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar Navigation (Identical shell, Settings active) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:w-60 lg:shrink-0 min-h-[1024px] flex flex-col justify-between bg-light-surface-container-lowest border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-4">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="../chat-support/ChatSupport.html" class="flex items-center gap-2.5">
+            <div class="flex h-9 w-9 items-center justify-center rounded-md bg-light-primary text-light-on-primary shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">support_agent</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface leading-none">SmartSupport</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Commerce CX</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex h-8 w-8 items-center justify-center rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+
+          <a href="../chat-support/ChatSupport.html" class="flex items-center justify-between rounded-md px-3 py-2.5 text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chat Support</span>
+            </span>
+            <span class="h-2 w-2 rounded-full bg-success" aria-label="Live"></span>
+          </a>
+
+          <a href="../faqs/FAQ.html" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">FAQs</span>
+          </a>
+
+          <a href="../order-assistance/OrderAssistance.html" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">package_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Order Assistance</span>
+          </a>
+
+          <a href="../help-center/HelpCenter.html" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Help Center</span>
+          </a>
+
+          <a href="../settings/Settings.html" aria-current="page" class="flex items-center gap-3 rounded-md bg-light-secondary-container px-3 py-2.5 text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant">
+        <div class="flex items-center gap-3 rounded-md bg-light-surface-container-low p-2.5">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">EV</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Elena Vance</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Support Lead</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Settings Content -->
+    <main class="flex-1 min-w-0 p-4 md:p-6 lg:p-8 flex flex-col gap-6">
+
+      <!-- Page Header -->
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Settings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Manage your profile, notification alerts, AI chat preferences, support details, and account security.</p>
+        </div>
+
+        <span id="settings-status-pill" class="hidden inline-flex items-center gap-1.5 rounded-full bg-success-container px-3 py-1 text-on-success-container">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Changes saved</span>
+        </span>
+      </header>
+
+      <!-- Settings Grid: Left 8 Cols (Profile, Notifications, Chat, Account) + Right 4 Cols (Support Settings) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <div class="xl:col-span-8 flex flex-col gap-6">
+
+          <!-- 1. Profile Settings -->
+          <section aria-labelledby="profile-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 shadow-sm flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">person</span>
+                <h2 id="profile-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Profile Settings</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Agent Identity</span>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-light-primary text-light-on-primary">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md">EV</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Elena Vance</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Support Lead · Commerce CX Workspace</span>
+              </div>
+            </div>
+
+            <form id="profile-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+                <input type="text" value="Elena Vance" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+                <input type="email" value="elena.vance@smartsupport.io" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-1.5 sm:col-span-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Role &amp; signature</span>
+                <input type="text" value="Support Lead — SmartSupport Care Team" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <div class="sm:col-span-2 flex justify-end">
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 rounded-md bg-light-primary px-4 py-2 text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Profile</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- 2. Notification Settings -->
+          <section aria-labelledby="notifications-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">notifications</span>
+              <h2 id="notifications-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Notification Settings</h2>
+            </header>
+
+            <div class="divide-y divide-light-outline-variant">
+              <div class="py-3 first:pt-0 flex items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email notifications</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Receive daily query summaries and escalated ticket alerts by email.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle email notifications" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+                  <span class="inline-block h-4 w-4 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+                </button>
+              </div>
+
+              <div class="py-3 last:pb-0 flex items-center justify-between gap-4">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Chat notifications</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Play subtle sound and desktop alerts for new live customer messages.</span>
+                </div>
+                <button type="button" role="switch" aria-checked="true" aria-label="Toggle chat notifications" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+                  <span class="inline-block h-4 w-4 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Chat Preferences -->
+          <section aria-labelledby="chat-prefs-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">tune</span>
+              <h2 id="chat-prefs-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Chat Preferences</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Primary language</span>
+                <select class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+                  <option selected>English (US)</option>
+                  <option>English (UK)</option>
+                  <option>Spanish</option>
+                  <option>French</option>
+                  <option>German</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">AI response style</span>
+                <select class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+                  <option selected>Concise &amp; Direct</option>
+                  <option>Detailed &amp; Friendly</option>
+                  <option>Policy-First Formal</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-4 border-t border-light-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Show quick-question chips</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Display one-tap order, refund, and return prompts above the chat input.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle quick-question chips" class="settings-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+                <span class="inline-block h-4 w-4 translate-x-6 rounded-full bg-light-on-primary transition-transform duration-state-change"></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. Account Settings (Password & Logout isolated at bottom) -->
+          <section aria-labelledby="account-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 shadow-sm flex flex-col gap-5">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">lock</span>
+              <h2 id="account-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Account Settings</h2>
+            </header>
+
+            <form id="password-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Current password</span>
+                <input type="password" placeholder="Enter current password" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New password</span>
+                <input type="password" placeholder="Minimum 12 characters" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:bg-light-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <div class="sm:col-span-2 flex justify-end">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Update Password</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Isolated Logout Row -->
+            <div class="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Sign out of SmartSupport</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">End your active session on this browser.</span>
+              </div>
+              <button id="logout-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-md border border-light-error bg-light-error-container px-4 py-2 text-light-on-error-container transition-colors duration-state-change hover:bg-light-error hover:text-light-on-error">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">logout</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Log Out</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- 4. Support Settings (Right 4 Cols) -->
+        <aside class="xl:col-span-4 flex flex-col gap-6">
+          <section aria-labelledby="support-settings-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 shadow-sm flex flex-col gap-4">
+            <header class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">support_agent</span>
+              <h2 id="support-settings-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Support Settings</h2>
+            </header>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Public contact details displayed in Chat Support and the Help Center.
+            </p>
+
+            <div class="rounded-md bg-light-surface-container-low p-4 flex flex-col gap-3.5">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-headline-md text-light-primary mt-0.5" aria-hidden="true">mail</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Support Email</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">support@smartsupport.io</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-headline-md text-light-primary mt-0.5" aria-hidden="true">call</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Order Hotline</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+1 (800) 555-0194</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-headline-md text-light-primary mt-0.5" aria-hidden="true">schedule</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Live Support Hours</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mon–Sun · 8:00 AM – 10:00 PM EST</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-1">
+              <a href="../help-center/HelpCenter.html" class="inline-flex items-center justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-light-on-surface transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md" class="font-label text-label-md">View Help Center</span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+              <a href="../faqs/FAQ.html" class="inline-flex items-center justify-between rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 text-light-on-surface transition-colors duration-state-change hover:border-light-primary hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Manage FAQ Topics</span>
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openSidebar);
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      const statusPill = document.getElementById('settings-status-pill');
+      function showSaved(msg) {
+        if (!statusPill) return;
+        statusPill.querySelector('span:last-child').textContent = msg || 'Changes saved';
+        statusPill.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.settings-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const checked = btn.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          btn.setAttribute('aria-checked', String(next));
+          const knob = btn.querySelector('span');
+          if (next) {
+            btn.classList.remove('bg-light-outline-variant');
+            btn.classList.add('bg-light-primary');
+            knob.classList.remove('translate-x-1');
+            knob.classList.add('translate-x-6');
+          } else {
+            btn.classList.remove('bg-light-primary');
+            btn.classList.add('bg-light-outline-variant');
+            knob.classList.remove('translate-x-6');
+            knob.classList.add('translate-x-1');
+          }
+          showSaved('Preference updated');
+        });
+      });
+
+      document.getElementById('profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        showSaved('Profile saved');
+      });
+
+      document.getElementById('password-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        showSaved('Password updated');
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', function () {
+        showSaved('Signed out');
+      });
+    })();
+  </script>
+
+
+</body></html>
